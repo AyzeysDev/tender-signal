@@ -1,0 +1,32 @@
+{
+  "name": "@tendersignal/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TenderSignal operator console (Next.js). Phase 0 status: scaffold only — see README.md.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "16.2.9",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.2.0",
+    "@types/node": "22.10.7",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "4.3.4",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.9",
+    "jsdom": "26.0.0",
+    "typescript": "5.7.3",
+    "vitest": "3.2.6"
+  }
+}

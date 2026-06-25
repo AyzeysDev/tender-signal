@@ -1,0 +1,17 @@
+# Normalise line endings for everyone, regardless of OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.ico binary
+
+# Treat generated/vendored lockfiles as text but don't diff them line-by-line in PR reviews.
+package-lock.json -diff
+*.csproj.user -diff
+
+# Mark these as documentation for GitHub's linguist (keeps the language bar honest).
+docs-public/** linguist-documentation
+*.md linguist-documentation

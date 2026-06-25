@@ -1,0 +1,13 @@
+name: Repository integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  private-docs-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/check-private-docs.sh

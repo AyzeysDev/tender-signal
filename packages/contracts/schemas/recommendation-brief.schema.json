@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tendersignal.dev/schemas/recommendation-brief.schema.json",
+  "title": "RecommendationBrief",
+  "description": "The structured, AI-drafted, code-verified output shown to a human before a bid/no-bid decision. Free text never becomes authoritative application state — every numeric score is recalculated independently by deterministic code, and 'recommendation' is restricted to this enum. Field names intentionally avoid any implication of a win probability: see docs-public/data/austender-data-reality.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recommendation", "mandatoryGate", "scores", "blockers", "assumptions", "citations"],
+  "properties": {
+    "recommendation": {
+      "type": "string",
+      "enum": ["BID", "CONDITIONAL_BID", "NO_BID", "DEFER", "REQUEST_CLARIFICATION", "ESCALATE"]
+    },
+    "mandatoryGate": {
+      "type": "string",
+      "enum": ["pass", "fail", "unknown", "requires-confirmation"]
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capabilityFit", "evidenceReadiness", "commercialFit", "historicalOpportunityFit", "deliveryFeasibility"],
+      "properties": {
+        "capabilityFit": { "type": "number", "minimum": 0, "maximum": 100 },
+        "evidenceReadiness": { "type": "number", "minimum": 0, "maximum": 100 },
+        "commercialFit": { "type": "number", "minimum": 0, "maximum": 100 },
+        "historicalOpportunityFit": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Historical Opportunity-Fit & Market-Precedent score. Never a win probability — see docs-public/data/austender-data-reality.md."
+        },
+        "deliveryFeasibility": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirementId", "reason"],
+        "properties": {
+          "requirementId": { "type": "string", "pattern": "^REQ-[0-9]+$" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "source"],
+        "properties": {
+          "claim": { "type": "string", "minLength": 1 },
+          "source": {
+            "type": "string",
+            "description": "One of: a tender clause reference, a verified company-profile fact, a historical award record id, or 'assumption' (explicitly labelled).",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

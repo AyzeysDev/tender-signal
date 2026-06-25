@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tendersignal.dev/schemas/requirement.schema.json",
+  "title": "Requirement",
+  "description": "A single structured requirement extracted from a tender document. The LLM (services/ai-analysis-python) produces this; it never becomes authoritative until validated against this schema and, for mandatory requirements, evaluated by a deterministic rule in packages/scoring-engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requirementId", "type", "mandatory", "description", "evidence", "confidence", "requiresHumanReview"],
+  "properties": {
+    "requirementId": { "type": "string", "pattern": "^REQ-[0-9]+$" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "mandatory-eligibility",
+        "technical-capability",
+        "prior-experience",
+        "certification",
+        "insurance",
+        "security",
+        "personnel",
+        "location",
+        "timeframe",
+        "financial",
+        "response-format",
+        "contractual-risk",
+        "evaluation-criterion",
+        "deliverable",
+        "deadline",
+        "clarification-question"
+      ]
+    },
+    "mandatory": { "type": "boolean" },
+    "description": { "type": "string", "minLength": 1 },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document", "page", "clause"],
+      "properties": {
+        "document": { "type": "string", "minLength": 1 },
+        "page": { "type": "integer", "minimum": 1 },
+        "clause": { "type": "string", "minLength": 1 }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "requiresHumanReview": { "type": "boolean" }
+  }
+}

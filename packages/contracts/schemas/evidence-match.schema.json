@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tendersignal.dev/schemas/evidence-match.schema.json",
+  "title": "EvidenceMatch",
+  "description": "Result of matching one Requirement against the supplier's capability/evidence library (Stage 7). 'strength' and 'status' are deterministic judgements informed by AI-proposed candidates, not free-text model output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requirementId", "status", "strength"],
+  "properties": {
+    "requirementId": { "type": "string", "pattern": "^REQ-[0-9]+$" },
+    "matchedCapabilityId": { "type": ["string", "null"] },
+    "evidenceDocument": { "type": ["string", "null"] },
+    "status": {
+      "type": "string",
+      "enum": ["verified", "self-declared", "expired", "missing", "requires-confirmation"]
+    },
+    "strength": {
+      "type": "string",
+      "enum": ["strong", "moderate", "weak", "gap", "blocker"]
+    },
+    "freshnessNote": { "type": ["string", "null"] },
+    "recommendedAction": { "type": ["string", "null"] }
+  }
+}

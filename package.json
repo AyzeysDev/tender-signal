@@ -1,0 +1,24 @@
+{
+  "name": "tendersignal",
+  "private": true,
+  "description": "TenderSignal monorepo root — npm workspaces cover the TypeScript surface only (Next.js app + shared TS contracts). .NET, Python, and (Month 2) Java services build with their own native tooling.",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "apps/web-nextjs",
+    "packages/contracts"
+  ],
+  "overrides": {
+    "postcss": "8.5.15"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:web": "npm run dev --workspace apps/web-nextjs",
+    "build:web": "npm run build --workspace apps/web-nextjs",
+    "lint:web": "npm run lint --workspace apps/web-nextjs",
+    "test:web": "npm run test --workspace apps/web-nextjs",
+    "lint": "npm run lint:web",
+    "test": "npm run test:web"
+  }
+}

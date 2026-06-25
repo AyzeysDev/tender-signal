@@ -1,0 +1,49 @@
+name: Python CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/ai-analysis-python/**"
+      - "packages/evaluation-harness/**"
+      - "data/evaluation-cases/**"
+      - ".github/workflows/python-ci.yml"
+  pull_request:
+    paths:
+      - "services/ai-analysis-python/**"
+      - "packages/evaluation-harness/**"
+      - "data/evaluation-cases/**"
+      - ".github/workflows/python-ci.yml"
+
+jobs:
+  ai-analysis-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - working-directory: services/ai-analysis-python
+        run: pip install -e ".[dev]"
+      - working-directory: services/ai-analysis-python
+        run: ruff check .
+      - working-directory: services/ai-analysis-python
+        run: mypy src
+      - working-directory: services/ai-analysis-python
+        run: pytest
+
+  evaluation-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - working-directory: packages/evaluation-harness
+        run: pip install -e ".[dev]"
+      - working-directory: packages/evaluation-harness
+        run: ruff check .
+      - working-directory: packages/evaluation-harness
+        run: mypy src
+      - working-directory: packages/evaluation-harness
+        run: pytest

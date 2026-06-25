@@ -1,0 +1,67 @@
+# ---- Private planning material (never published) ----
+docs/
+plans/
+docs-public/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# ---- Environment / secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+.pnpm-debug.log*
+
+# ---- .NET ----
+bin/
+obj/
+*.user
+.vs/
+artifacts/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+htmlcov/
+
+# ---- Java (Month 2) ----
+target/
+*.class
+.gradle/
+
+# ---- Local data / generated artefacts ----
+*.local.json
+/data/**/*.local.*
+
+# ---- Infra ----
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# ---- Logs ----
+*.log
+logs/

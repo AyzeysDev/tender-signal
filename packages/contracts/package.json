@@ -1,0 +1,14 @@
+{
+  "name": "@tendersignal/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Canonical JSON Schemas + TypeScript types for cross-service TenderSignal contracts (requirements, evidence, eligibility results, recommendation briefs). Schema is the source of truth; per-language types/models are hand-kept in sync with it.",
+  "types": "src/index.ts",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}

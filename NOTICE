@@ -1,0 +1,39 @@
+TenderSignal
+Copyright 2026 The TenderSignal Authors
+
+This product includes software developed as part of the TenderSignal project
+(https://github.com/AyzeysDev/tender-signal), licensed under the Apache
+License, Version 2.0 (see LICENSE).
+
+--------------------------------------------------------------------------------
+Third-party data attribution
+--------------------------------------------------------------------------------
+
+AusTender / Open Contracting Data Standard (OCDS) records used for historical
+procurement analytics are sourced from the Australian Government Department
+of Finance via AusTender (https://www.tenders.gov.au) and the Open Contracting
+Partnership Data Registry.
+
+  AusTender data (c) Commonwealth of Australia, Department of Finance, used
+  under the Creative Contribution Attribution 3.0 Australia licence
+  (CC BY 3.0 AU): https://creativecommons.org/licenses/by/3.0/au/
+
+This attribution does not imply that the Commonwealth of Australia, the
+Department of Finance, or any government agency endorses, sponsors, or is
+affiliated with TenderSignal.
+
+The Apache License 2.0 governing this repository's source code applies only
+to the TenderSignal codebase. It does not relicense the AusTender/OCDS
+dataset, which remains subject to its own CC BY 3.0 AU terms, or any
+tender document, certification, or other material uploaded by a user, which
+remains the property and responsibility of its owner/uploader.
+
+--------------------------------------------------------------------------------
+No professional advice
+--------------------------------------------------------------------------------
+
+Outputs produced by TenderSignal (eligibility evaluations, fit scores,
+historical-precedent summaries, draft recommendations) are decision-support
+artefacts only. They do not constitute legal, procurement, financial, or
+compliance advice. Final bid/no-bid decisions remain the responsibility of
+the human user and their organisation.
